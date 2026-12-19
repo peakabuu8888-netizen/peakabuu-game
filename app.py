@@ -1,16 +1,30 @@
 import streamlit as st
 import streamlit.components.v1 as components
-import base64, os
+import base64, glob
 
 st.set_page_config(page_title="愛刀 ぼっさん丸", layout="centered", initial_sidebar_state="collapsed")
 st.markdown("<style>#MainMenu,header,footer{visibility:hidden;}.block-container{padding:0;max-width:100%;}</style>", unsafe_allow_html=True)
 
-def b64(p):
-    if os.path.exists(p):
-        with open(p, "rb") as f: return "data:image/png;base64," + base64.b64encode(f.read()).decode()
+def find_img(keywords):
+    for kw in keywords:
+        for f in glob.glob(f"*{kw}*"):
+            if f.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
+                mime = "image/jpeg" if f.lower().endswith((".jpg", ".jpeg")) else "image/png"
+                with open(f, "rb") as file:
+                    return f"data:{mime};base64," + base64.b64encode(file.read()).decode()
     return ""
 
-imgs = {k: b64(k + ".png") for k in ["title","hero","walk_left","walk_right","atk_1","atk_2","atk_3","btn_lr","btn_atk"]}
+imgs = {
+    "title": find_img(["title", "タイトル", "1"]),
+    "hero": find_img(["hero", "スタンド", "stand", "2"]),
+    "walk_left": find_img(["walk_left", "left", "左", "3"]),
+    "walk_right": find_img(["walk_right", "right", "右", "4"]),
+    "atk_1": find_img(["atk_1", "5"]),
+    "atk_2": find_img(["atk_2", "6"]),
+    "atk_3": find_img(["atk_3", "7"]),
+    "btn_lr": find_img(["btn_lr", "lr", "8"]),
+    "btn_atk": find_img(["btn_atk", "atk.", "9"]),
+}
 
 html = f"""<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <style>
