@@ -25,7 +25,7 @@ html_code = """
   canvas { display: block; width: 100%; height: 100%; }
   #title-screen, #gameover-screen { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; z-index: 10; }
   #gameover-screen { display: none; z-index: 20; }
-  h1 { font-size: 32px; color: #ff5252; margin-bottom: 20px; text-align: center; }
+  h1 { font-size: 30px; color: #ff5252; margin-bottom: 20px; text-align: center; }
   button { padding: 15px 45px; font-size: 22px; font-weight: bold; color: #fff; background: #d32f2f; border: 3px solid #fff; border-radius: 50px; cursor: pointer; }
   #controls { position: absolute; bottom: 20px; left: 0; width: 100%; height: 90px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; z-index: 5; pointer-events: none; }
   .ctrl-btn { pointer-events: auto; background: rgba(255,255,255,0.25); border: 3px solid #fff; border-radius: 20px; color: white; font-weight: bold; font-size: 22px; display: flex; justify-content: center; align-items: center; }
@@ -205,3 +205,4 @@ function draw() {
     ctx.beginPath(); ctx.arc(slashEffect.x, slashEffect.y + 15, 55, Math.PI*1.15, Math.PI*1.85); ctx.stroke();
   }
   effects.forEach(ef => {
+
